@@ -180,6 +180,14 @@ This example defines a decision table for a simplified loan approval process.
 }
 ```
 
-Of course. Here is the regenerated Markdown table, accurately reflecting the 6-column structure defined in the DSL specification.
+Visualize:
 
-### Decision Table: Loan Eligibility Check
+|                        | <center>**conditions**</center>    |                                            |                                        | <center>**conclusions & metadata**</center> |                                         |                                        |
+| :--------------------- | :--------------------------------- | :----------------------------------------- | :------------------------------------- | :------------------------------------------ | :-------------------------------------- | :------------------------------------- |
+| **rule identifier**    | **credit score** <br/> `[integer]` | **debt-to-income ratio** <br/> `[decimal]` | **customer category** <br/> `[string]` | **is approved?** <br/> `[boolean]`          | **interest rate (%)** <br/> `[decimal]` | **matched rule id** <br/> `[metadata]` |
+| **rule-001-premium**   | `>= 780`                           | `< 0.30`                                   | `IN ["PREMIUM", "VIP"]`                | **true**                                    | **3.5**                                 | `rule-001-premium`                     |
+| **rule-002-good**      | `>= 700`                           | `<= 0.40`                                  | -                                      | **true**                                    | **4.8**                                 | `rule-002-good`                        |
+| **rule-003-fair**      | `>= 640`                           | `< 0.35`                                   | -                                      | **true**                                    | **6.2**                                 | `rule-003-fair`                        |
+| **rule-004-high-risk** | -                                  | `>= 0.50`                                  | -                                      | **false**                                   | **null**                                | `rule-004-high-risk`                   |
+| **default-rejection**  | -                                  | -                                          | -                                      | **false**                                   | **null**                                | `default-rejection`                    |
+
