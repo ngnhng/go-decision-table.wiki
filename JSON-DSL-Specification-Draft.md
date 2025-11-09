@@ -179,3 +179,7 @@ This example defines a decision table for a simplified loan approval process.
   }
 }
 ```
+
+Of course. Here is the regenerated Markdown table, accurately reflecting the 6-column structure defined in the DSL specification.
+
+### Decision Table: Loan Eligibility Check
